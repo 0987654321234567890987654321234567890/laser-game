@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://hwwgdubpc1lh"]
+
+[resource]
+content_margin_left = 56.0
+content_margin_right = 56.0
+bg_color = Color(1, 1, 1, 0)

@@ -1,0 +1,197 @@
+[gd_scene format=4 uid="uid://dl5kyyamp82k7"]
+
+[ext_resource type="Script" uid="uid://bv36lgfaelc70" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://dq8g2rk0s1v8u" path="res://textures/empty_tile.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://co2qs4araku3b" path="res://scenes/piece.tscn" id="2_vtaks"]
+[ext_resource type="Script" uid="uid://c6h5x412ntvod" path="res://scripts/tilemap.gd" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://djukmbtlicf06" path="res://scenes/stable.tscn" id="3_dinhu"]
+[ext_resource type="StyleBox" uid="uid://hwwgdubpc1lh" path="res://other/default.tres" id="3_gee14"]
+[ext_resource type="StyleBox" uid="uid://d08nox3ratdan" path="res://other/selected.tres" id="4_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://b6hxfn6y4lxhg" path="res://textures/laser_colorvariable.png" id="4_rysoc"]
+[ext_resource type="Texture2D" uid="uid://bwl8xra1cddpw" path="res://textures/laser.png" id="5_p57ef"]
+[ext_resource type="FontFile" uid="uid://cws5yehxv1is4" path="res://other/VCR_OSD_MONO_1.001.ttf" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://cpodcv0bj141" path="res://textures/bridge.png" id="7_264po"]
+[ext_resource type="Texture2D" uid="uid://gfgm7rx17mna" path="res://textures/blocker.png" id="7_ca42v"]
+[ext_resource type="Texture2D" uid="uid://bw6bcymapdy7n" path="res://textures/target_modulate.png" id="7_ssvqc"]
+[ext_resource type="Texture2D" uid="uid://dm04wnyyuinr8" path="res://textures/target_white.png" id="8_264po"]
+[ext_resource type="Texture2D" uid="uid://cvl7hofwpyfod" path="res://textures/one_way_obstacle.png" id="8_rysoc"]
+[ext_resource type="Texture2D" uid="uid://dto5a12r0t7h8" path="res://textures/obstacle.png" id="9_ca42v"]
+[ext_resource type="Script" uid="uid://dae01q7k3x2so" path="res://scripts/laser_system.gd" id="10_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://crgm0340wwys8" path="res://textures/mirror.png" id="11_trtic"]
+[ext_resource type="Texture2D" uid="uid://d2thqwboxt1le" path="res://textures/splitter.png" id="12_ir15t"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uwrxv"]
+texture = ExtResource("1_uwrxv")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lnu2h"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_uwrxv")
+
+[sub_resource type="LabelSettings" id="LabelSettings_gee14"]
+font = ExtResource("6_p57ef")
+font_size = 60
+
+[node name="Game" type="Node2D" unique_id=1798348129]
+script = ExtResource("1_lnu2h")
+piece_scene = ExtResource("2_vtaks")
+stable_scene = ExtResource("3_dinhu")
+laser_texture = ExtResource("4_rysoc")
+piece_textures = Dictionary[int, Texture2D]({
+1: ExtResource("11_trtic"),
+2: ExtResource("12_ir15t"),
+3: ExtResource("7_264po")
+})
+target_texture = ExtResource("7_ssvqc")
+target_white_texture = ExtResource("8_264po")
+blocker_texture = ExtResource("7_ca42v")
+one_way_obstacle_texture = ExtResource("8_rysoc")
+obstacle_texture = ExtResource("9_ca42v")
+style_default = ExtResource("3_gee14")
+style_selected = ExtResource("4_0tnpc")
+
+[node name="Levels" type="Node2D" parent="." unique_id=583618351]
+
+[node name="LevelTransitionTimer" type="Timer" parent="Levels" unique_id=2143216275]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=644516355]
+zoom = Vector2(2, 2)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=280604884]
+tile_map_data = PackedByteArray("AAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAD8////AQAAAAAAAAD8/wAAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD9//3/AQAAAAAAAAD9//7/AQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAD+/wEAAQAAAAAAAAD+/wIAAQAAAAAAAAD///3/AQAAAAAAAAD///7/AQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAABAP//AQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAD6//z/AQAAAAAAAAD6//3/AQAAAAAAAAD6//7/AQAAAAAAAAD6////AQAAAAAAAAD6/wAAAQAAAAAAAAD6/wIAAQAAAAAAAAD6/wMAAQAAAAAAAAD7//z/AQAAAAAAAAD7//3/AQAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAD7/wAAAQAAAAAAAAD7/wIAAQAAAAAAAAD7/wMAAQAAAAAAAAD8//z/AQAAAAAAAAD8/wMAAQAAAAAAAAD9//z/AQAAAAAAAAD9/wMAAQAAAAAAAAD+//z/AQAAAAAAAAD+/wMAAQAAAAAAAAD///z/AQAAAAAAAAD//wMAAQAAAAAAAAAAAPz/AQAAAAAAAAAAAAMAAQAAAAAAAAABAPz/AQAAAAAAAAABAAMAAQAAAAAAAAD5//z/AQAAAAAAAAD5//3/AQAAAAAAAAD5//7/AQAAAAAAAAD5////AQAAAAAAAAD5/wAAAQAAAAAAAAD5/wMAAQAAAAAAAAD4//z/AQAAAAAAAAD4//3/AQAAAAAAAAD4//7/AQAAAAAAAAD4////AQAAAAAAAAD4/wAAAQAAAAAAAAD4/wMAAQAAAAAAAAACAPz/AQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAD7/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD4/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD5/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD9/wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD//wAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAP//AQAAAAAAAAD/////AQAAAAAAAAD+////AQAAAAAAAAD9////AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_lnu2h")
+script = ExtResource("2_yqjtg")
+
+[node name="LaserLines" type="Node2D" parent="TileMapLayer" unique_id=1343347868]
+z_index = 1
+
+[node name="LaserSystem" type="Node2D" parent="." unique_id=83928772]
+script = ExtResource("10_kvpfn")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=891169558]
+
+[node name="SidePanel" type="Panel" parent="UI" unique_id=1484822912]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = 95.0
+offset_right = -25.0
+offset_bottom = -103.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/SidePanel" unique_id=1494189119]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MirrorLabel" type="HBoxContainer" parent="UI/SidePanel/VBoxContainer" unique_id=600936367]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/SidePanel/VBoxContainer/MirrorLabel" unique_id=1177806530]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_gee14")
+
+[node name="TextureRect" type="TextureRect" parent="UI/SidePanel/VBoxContainer/MirrorLabel/PanelContainer" unique_id=2093518555]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("11_trtic")
+
+[node name="Label" type="Label" parent="UI/SidePanel/VBoxContainer/MirrorLabel/PanelContainer" unique_id=680553288]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "5"
+label_settings = SubResource("LabelSettings_gee14")
+vertical_alignment = 1
+
+[node name="SplitterLabel" type="HBoxContainer" parent="UI/SidePanel/VBoxContainer" unique_id=63347331]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/SidePanel/VBoxContainer/SplitterLabel" unique_id=897301478]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_gee14")
+
+[node name="TextureRect" type="TextureRect" parent="UI/SidePanel/VBoxContainer/SplitterLabel/PanelContainer" unique_id=1976620917]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("12_ir15t")
+
+[node name="Label" type="Label" parent="UI/SidePanel/VBoxContainer/SplitterLabel/PanelContainer" unique_id=85184943]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "5"
+label_settings = SubResource("LabelSettings_gee14")
+vertical_alignment = 1
+
+[node name="BridgeLabel" type="HBoxContainer" parent="UI/SidePanel/VBoxContainer" unique_id=528091567]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/SidePanel/VBoxContainer/BridgeLabel" unique_id=1646256324]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_gee14")
+
+[node name="TextureRect" type="TextureRect" parent="UI/SidePanel/VBoxContainer/BridgeLabel/PanelContainer" unique_id=1137879763]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("7_264po")
+
+[node name="Label" type="Label" parent="UI/SidePanel/VBoxContainer/BridgeLabel/PanelContainer" unique_id=360162440]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "5"
+label_settings = SubResource("LabelSettings_gee14")
+vertical_alignment = 1
+
+[node name="LaserLabel5" type="HBoxContainer" parent="UI/SidePanel/VBoxContainer" unique_id=2040458385]
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/SidePanel/VBoxContainer/LaserLabel5" unique_id=821335431]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_gee14")
+
+[node name="TextureRect" type="TextureRect" parent="UI/SidePanel/VBoxContainer/LaserLabel5/PanelContainer" unique_id=1703183032]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("5_p57ef")
+
+[node name="Label" type="Label" parent="UI/SidePanel/VBoxContainer/LaserLabel5/PanelContainer" unique_id=1363677391]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "5"
+label_settings = SubResource("LabelSettings_gee14")
+vertical_alignment = 1
+
+[connection signal="timeout" from="Levels/LevelTransitionTimer" to="." method="_on_timer_timeout"]

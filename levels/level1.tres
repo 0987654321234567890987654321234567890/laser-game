@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Level" load_steps=2 format=3 uid="uid://c05cywcpcynwl"]
+
+[ext_resource type="Script" uid="uid://c8mf4p17lq08v" path="res://scripts/level.gd" id="1_xxlom"]
+
+[resource]
+script = ExtResource("1_xxlom")
+id = 0
+piece_counts = Dictionary[int, int]({
+1: 1,
+2: 0
+})
+laser_locations = Array[Vector2i]([Vector2i(8, 1)])
+laser_rotations = Array[int]([3])
+target_locations = Array[Vector2i]([Vector2i(1, 6)])
+blocker_locations = Array[Vector2i]([])
+metadata/_custom_type_script = "uid://c8mf4p17lq08v"
